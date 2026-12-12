@@ -137,7 +137,7 @@ module.exports = `<!DOCTYPE html>
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const tc = await page.getTextContent();
-        pdfText += tc.items.map(it => it.str).join(' ') + '\n';
+        pdfText += tc.items.map(it => it.str).join(' ') + '';
       }
     }
     document.getElementById('fileName').textContent = names.join('、') + '（已讀取 ' + pdfText.length + ' 字）';
